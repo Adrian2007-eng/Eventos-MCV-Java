@@ -12,4 +12,3 @@ public class Evento {
     public String getNombre() { return nombre; }
     public String getFecha() { return fecha; }
 }
-
