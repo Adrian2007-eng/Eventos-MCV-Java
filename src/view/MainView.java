@@ -38,11 +38,18 @@ public class MainView extends JFrame {
         add(btnEliminar);
 
         btnAgregar.addActionListener(e -> {
-            controller.agregarEvento(txtNombre.getText(), txtFecha.getText());
-            txtNombre.setText("");
-            txtFecha.setText("");
-        });
+    String nombre = txtNombre.getText();
+    String fecha = txtFecha.getText();
 
+    if (nombre.isEmpty() || fecha.isEmpty()) {
+        JOptionPane.showMessageDialog(null, "Completa todos los campos");
+    } else {
+        controller.agregarEvento(nombre, fecha);
+        txtNombre.setText("");
+        txtFecha.setText("");
+    }
+});
+        
         btnListar.addActionListener(e -> {
             modeloLista.clear();
             for (Evento ev : controller.obtenerEventos()) {
